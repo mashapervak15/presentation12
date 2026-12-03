@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Mentoring: Нова формула лідерства</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--ink:#1d1535;--coral:#ff7a6b;--gold:#ffd166;--mint:#5eead4;--lav:#b8a1ff;--pink:#ff8fc7;--cream:#fff4e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:#fff;font-family:Manrope,system-ui,sans-serif}
+h1,h2,.big,.num,blockquote{font-family:Unbounded,Manrope,sans-serif}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5vh 6vw;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .7s,transform .7s,visibility .7s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide>*{position:relative;z-index:1}
+.b1{background:linear-gradient(135deg,#2b1a5e,#7b4dff 60%,#ff8fc7 135%)}
+.b2{background:linear-gradient(135deg,#17306b,#3aa0ff 70%,#5eead4 140%)}
+.b3{background:linear-gradient(135deg,#3a1b6b,#a06bff 65%,#ffd166 150%)}
+.b4{background:linear-gradient(135deg,#5a1a3a,#ff7a6b 80%,#ffd166 150%)}
+.b5{background:linear-gradient(135deg,#4a1a5e,#ff8fc7 80%,#ffd166 150%)}
+.b6{background:linear-gradient(135deg,#2a2140,#a07a3a 90%,#ffd166 160%)}
+.b7{background:linear-gradient(135deg,#0e3a55,#5b6dff 80%,#b8a1ff 150%)}
+.b8{background:linear-gradient(135deg,#0d3d47,#2fc4b2 85%,#d4ffb0 160%)}
+.b9{background:linear-gradient(135deg,#123a2d,#0f7a5a 60%,#ffd166 160%)}
+.b10{background:linear-gradient(135deg,#2a1c58,#ff7a6b 100%)}
+.b11{background:linear-gradient(135deg,#1f1747,#b86bff 90%,#ff8fc7 150%)}
+.b12{background:radial-gradient(circle at 25% 20%,#7b4dff,#1d1535 70%)}
+.photo{position:absolute!important;inset:0;z-index:0!important;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}
+.photo.ok{opacity:.3}
+.blob{position:absolute!important;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 9s ease-in-out infinite alternate;z-index:0!important}
+@keyframes fl{to{transform:translate(40px,-30px) scale(1.15)}}
+h1{font-size:clamp(30px,4.8vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.02em;max-width:13em}
+h2{font-size:clamp(22px,3.1vw,46px);font-weight:700;line-height:1.12;margin-bottom:2.4vh;max-width:21em}
+.course{font-family:Unbounded;font-weight:700;font-size:clamp(14px,1.9vw,28px);color:var(--gold);margin-bottom:2.4vh;max-width:30em;line-height:1.25}
+.sub{font-size:clamp(15px,1.8vw,26px);font-weight:600;max-width:28em;margin-top:2vh;opacity:.95}
+p,li{font-size:clamp(13px,1.4vw,21px);line-height:1.45}
+.tag{display:inline-flex;align-items:center;gap:.6em;font-weight:800;font-size:clamp(12px,1.2vw,18px);background:#ffffff24;border:1px solid #ffffff4a;border-radius:99px;padding:.4em 1em;margin-bottom:2vh;width:fit-content}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:3vw;align-items:center}
+.grid{display:grid;gap:1.6vw}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(8px);border-radius:24px;padding:2.2vh 1.6vw}
+.card h3{font-size:clamp(16px,1.7vw,25px);margin-bottom:.8vh;font-weight:800}
+.big{font-size:clamp(48px,9vw,140px);font-weight:900;line-height:.95;background:linear-gradient(90deg,var(--gold),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-size:clamp(30px,5vw,76px);font-weight:900;color:var(--gold);line-height:1}
+.logo{display:inline-grid;place-items:center;min-width:3em;height:3em;padding:0 .9em;border-radius:16px;background:#fff;color:var(--ink);font-family:Unbounded;font-weight:900;font-size:clamp(12px,1.4vw,21px);box-shadow:0 8px 28px #0005}
+.ico{font-size:clamp(32px,4vw,60px);display:block;margin-bottom:.6vh}
+.row{display:flex;gap:1.4vw;align-items:center;flex-wrap:wrap}
+.fact{display:flex;gap:.8em;align-items:flex-start;background:#00000033;border-left:6px solid var(--gold);border-radius:14px;padding:1.2vh 1.2vw;margin-top:2vh;font-size:clamp(12px,1.25vw,18px);line-height:1.4}
+.src{position:absolute!important;left:6vw;bottom:2vh;font-size:11px;opacity:.6}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 30px #0006)}
+.pic{border-radius:28px;background:#ffffff14 center/cover;border:1px solid #ffffff40;padding:1.2vh;position:relative;overflow:hidden}
+.pic.ok svg{opacity:0}
+.gen{display:flex;border-radius:16px;overflow:hidden;margin:1.8vh 0;font-weight:800;font-size:clamp(11px,1.2vw,17px);text-align:center}
+.gen div{flex:1;padding:1.3vh .4vw;color:var(--ink)}
+.gen small{display:block;font-weight:600;opacity:.8}
+.ring{width:min(26vh,20vw);min-width:130px;display:block;margin:0 auto 1vh;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .v{stroke:var(--gold);stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.slide.on .ring .v{animation:rg 1.8s .9s ease-out forwards}
+@keyframes rg{to{stroke-dashoffset:13}}
+.live{position:absolute;left:12px;top:12px;background:#ff2d55;color:#fff;font-weight:900;font-size:13px;padding:.3em .8em;border-radius:8px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.4}}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;position:relative;margin-top:3vh}
+.tl:before{content:"";position:absolute;left:6%;right:6%;top:34px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--mint),var(--lav),var(--pink))}
+.st{text-align:center}
+.dot{width:68px;height:68px;border-radius:50%;margin:0 auto 1.6vh;display:grid;place-items:center;background:var(--ink);border:5px solid var(--gold);font-family:Unbounded;font-weight:900;font-size:24px;position:relative}
+.good{background:#5eead42a;border-color:#5eead499}.bad{background:#ff7a6b33;border-color:#ff7a6b99}
+li{list-style:none;padding:.5em 0 .5em 2em;position:relative;border-bottom:1px solid #ffffff22}
+li:before{position:absolute;left:0;font-weight:900}
+.good li:before{content:"✔";color:var(--mint)}.bad li:before{content:"✖";color:var(--coral)}
+.arrow{font-size:clamp(44px,6vw,90px);line-height:1;font-weight:900;display:block}
+.up{color:var(--mint);animation:bob 1.6s ease-in-out infinite alternate}.down{color:var(--gold)}
+@keyframes bob{to{transform:translateY(-12px)}}
+blockquote{font-weight:700;font-size:clamp(20px,3.2vw,48px);line-height:1.2;max-width:18em}
+.r{opacity:0}
+.slide.on .r{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.2s + .25s)}
+.slide.on .r.pop{animation-name:pop}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}60%{transform:scale(1.07)}to{opacity:1;transform:none}}
+#bar{position:fixed;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--coral),var(--gold),var(--mint));z-index:10;transition:width .5s}
+.nav{position:fixed;bottom:2vh;right:2vw;z-index:10;display:flex;gap:10px;align-items:center;font-size:13px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:20px;cursor:pointer}
+.nav button:hover,.nav button:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+@media(max-width:800px){.cols,.g2,.g3,.tl{grid-template-columns:1fr}.tl:before{display:none}.slide{overflow-y:auto;justify-content:flex-start;padding-top:7vh}p,li{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1}.ring .v{stroke-dashoffset:13}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- Вбудовані ілюстрації (SVG): видно завжди, без жодних файлів -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ppl" viewBox="0 0 100 130">
+ <path d="M8 130Q8 78 50 78Q92 78 92 130Z" style="fill:var(--b)"/>
+ <path d="M42 78L50 100L58 78Z" fill="#fff" opacity=".85"/>
+ <circle cx="50" cy="48" r="26" style="fill:var(--s)"/>
+ <path d="M23 48Q22 16 50 16Q78 16 77 48Q66 32 50 32Q34 32 23 48Z" style="fill:var(--h)"/>
+ <circle cx="41" cy="50" r="2.6" fill="#2b1d3f"/><circle cx="59" cy="50" r="2.6" fill="#2b1d3f"/>
+ <path d="M42 62Q50 69 58 62" stroke="#2b1d3f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="duo" viewBox="0 0 400 260">
+ <circle cx="200" cy="130" r="122" fill="#ffffff17"/><circle cx="330" cy="50" r="22" fill="#ffd166" opacity=".85"/><circle cx="60" cy="40" r="10" fill="#ff8fc7"/>
+ <use href="#ppl" x="40" y="55" width="140" height="182" style="--b:#ff7a6b;--s:#f3cfae;--h:#d9d9ea"/>
+ <use href="#ppl" x="225" y="75" width="125" height="162" style="--b:#5eead4;--s:#c98f64;--h:#2b1d3f"/>
+ <rect x="15" y="205" width="370" height="18" rx="9" fill="#3a2a63"/>
+ <rect x="158" y="148" width="84" height="58" rx="7" fill="#241a45" stroke="#b8a1ff" stroke-width="3"/>
+ <rect x="167" y="156" width="66" height="42" rx="4" fill="#5eead4"/>
+ <text x="200" y="184" text-anchor="middle" font-size="20" font-weight="900" fill="#241a45" font-family="sans-serif">AI</text>
+ <path d="M148 206h104l-9-8h-86z" fill="#b8a1ff"/>
+</symbol>
+<symbol id="team" viewBox="0 0 520 200">
+ <use href="#ppl" x="10" y="30" width="110" height="143" style="--b:#b8a1ff;--s:#f3cfae;--h:#e5e5f0"/>
+ <use href="#ppl" x="115" y="20" width="120" height="156" style="--b:#ffd166;--s:#d9a77c;--h:#4a3320"/>
+ <use href="#ppl" x="225" y="10" width="125" height="162" style="--b:#ff7a6b;--s:#f3cfae;--h:#8a5a2b"/>
+ <use href="#ppl" x="340" y="22" width="115" height="150" style="--b:#5eead4;--s:#a8704c;--h:#1d1535"/>
+ <use href="#ppl" x="425" y="38" width="100" height="130" style="--b:#ff8fc7;--s:#f6d8bd;--h:#e8b84a"/>
+ <rect x="0" y="170" width="520" height="14" rx="7" fill="#ffffff55"/>
+</symbol>
+<symbol id="board" viewBox="0 0 400 240">
+ <circle cx="200" cy="120" r="115" fill="#ffffff17"/>
+ <use href="#ppl" x="30" y="55" width="80" height="104" style="--b:#2b3a6b;--s:#f3cfae;--h:#cfcfe0"/>
+ <use href="#ppl" x="115" y="45" width="80" height="104" style="--b:#2b3a6b;--s:#c98f64;--h:#555"/>
+ <use href="#ppl" x="205" y="45" width="80" height="104" style="--b:#2b3a6b;--s:#f3cfae;--h:#e5e5f0"/>
+ <use href="#ppl" x="290" y="55" width="80" height="104" style="--b:#2b3a6b;--s:#a8704c;--h:#333"/>
+ <use href="#ppl" x="70" y="95" width="90" height="117" style="--b:#ff8fc7;--s:#f6d8bd;--h:#e8b84a"/>
+ <use href="#ppl" x="240" y="95" width="90" height="117" style="--b:#5eead4;--s:#d9a77c;--h:#1d1535"/>
+ <rect x="20" y="170" width="360" height="40" rx="20" fill="#3a2a63" stroke="#b8a1ff" stroke-width="3"/>
+ <rect x="170" y="176" width="60" height="20" rx="4" fill="#ffd166"/>
+</symbol>
+<symbol id="phone" viewBox="0 0 400 260">
+ <circle cx="200" cy="130" r="118" fill="#ffffff17"/>
+ <rect x="140" y="12" width="120" height="236" rx="22" fill="#241a45" stroke="#fff" stroke-width="4"/>
+ <rect x="150" y="34" width="100" height="190" rx="10" fill="#ff8fc7"/>
+ <circle cx="200" cy="100" r="30" fill="#fff"/><path d="M190 86L218 100L190 114Z" fill="#ff7a6b"/>
+ <rect x="162" y="148" width="76" height="8" rx="4" fill="#fff"/><rect x="162" y="164" width="52" height="8" rx="4" fill="#ffffffaa"/>
+ <text x="85" y="95" font-size="44">❤️</text><text x="285" y="70" font-size="38">💬</text><text x="290" y="170" font-size="40">⭐</text><text x="70" y="190" font-size="36">📸</text>
+</symbol>
+<symbol id="runway" viewBox="0 0 400 260">
+ <rect x="0" y="0" width="400" height="260" rx="20" fill="#14102a"/>
+ <path d="M120 0L200 170L40 0Z" fill="#ffd16644"/><path d="M280 0L200 170L360 0Z" fill="#ffd16644"/>
+ <path d="M150 260L170 110H230L250 260Z" fill="#e8d5b0"/>
+ <path d="M200 110L200 260" stroke="#c9a96a" stroke-width="2" stroke-dasharray="8 8"/>
+ <circle cx="200" cy="96" r="13" fill="#d9a77c"/><path d="M182 112Q200 104 218 112L226 170H174Z" fill="#a07a3a"/><path d="M174 170H226L232 222H168Z" fill="#c9a96a"/>
+ <rect x="20" y="210" width="40" height="28" rx="6" fill="#333"/><circle cx="40" cy="224" r="9" fill="#5eead4"/>
+ <rect x="340" y="205" width="40" height="28" rx="6" fill="#333"/><circle cx="360" cy="219" r="9" fill="#5eead4"/>
+</symbol>
+</defs></svg>
+
+<!-- 1 -->
+<section class="slide b1 on">
+ <div class="photo" data-photo="img/01-team.jpg"></div>
+ <div class="blob" style="width:40vw;height:40vw;background:var(--gold);right:-10vw;top:-12vw"></div>
+ <div class="cols" style="grid-template-columns:1.2fr 1fr">
+  <div>
+   <p class="course r" style="--i:0">Сучасні технології управління людськими ресурсами</p>
+   <h1 class="r" style="--i:1">Reverse Mentoring: Нова формула лідерства</h1>
+   <p class="sub r" style="--i:2">Як молоді фахівці навчають керівників у провідних компаніях світу</p>
+   <div class="row r" style="--i:3;margin-top:3.5vh"><span class="logo">GE</span><span class="logo">Estée Lauder</span><span class="logo">BURBERRY</span><span class="logo">PwC</span><span class="logo">AXA</span><span class="logo">BNY</span><span class="logo">IBM</span><span class="logo">GUCCI</span></div>
+   <p class="r" style="--i:4;margin-top:2.5vh;opacity:.85">Підготувала: Первак Марія · ЛНУ імені Івана Франка</p>
+  </div>
+  <svg class="art r pop" style="--i:2" viewBox="0 0 520 200"><use href="#team"/></svg>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide b2">
+ <span class="tag r" style="--i:0">Основи</span>
+ <h2 class="r" style="--i:1">Що таке Reverse Mentoring?</h2>
+ <div class="cols">
+  <div class="grid g2">
+   <div class="card r" style="--i:2"><span class="arrow down">↓</span><h3>Класичне менторство (згори вниз)</h3><p>Досвідчений керівник передає молодшому колезі знання про кар'єру, компанію та галузь.</p></div>
+   <div class="card r" style="--i:3;border-color:var(--mint)"><span class="arrow up">↑</span><h3>Зворотне менторство (знизу вгору)</h3><p>Молодий спеціаліст навчає керівника технологіям, соцмережам, ШІ та поглядам нового покоління.</p></div>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/02-generations.jpg"><svg class="art" viewBox="0 0 400 260"><use href="#duo"/></svg></div>
+ </div>
+ <div class="fact r" style="--i:5"><span>💡</span><span>Головна ідея: знання рухаються в обидва боки. Досвід керівника і свіжий погляд молодшого колеги доповнюють одне одного.</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide b3">
+ <span class="tag r" style="--i:0">Контекст</span>
+ <h2 class="r" style="--i:1">Навіщо це бізнесу сьогодні?</h2>
+ <div class="grid g3">
+  <div class="card r" style="--i:2"><span class="ico">🤖</span><h3>Стрімкий розвиток ШІ й технологій</h3><p>Інструменти змінюються швидше, ніж встигають оновлюватися навички керівників.</p></div>
+  <div class="card r" style="--i:3"><span class="ico">📱</span><h3>Зміна поведінки споживачів (Gen Z)</h3><p>Покупці нового покоління живуть у соцмережах і відео. Зрозуміти їх можна лише зсередини.</p></div>
+  <div class="card r" style="--i:4"><span class="ico">🤝</span><h3>Менша дистанція між поколіннями</h3><p>У командах поруч працюють різні покоління. Діалог знизу вгору знижує бар'єри.</p></div>
+ </div>
+ <div class="gen r" style="--i:5"><div style="background:var(--lav)">Бебі-бумери<small>1946–1964</small></div><div style="background:var(--gold)">Покоління X<small>1965–1980</small></div><div style="background:var(--coral)">Міленіали<small>1981–1996</small></div><div style="background:var(--mint)">Покоління Z<small>1997–2012</small></div></div>
+ <div class="fact r" style="--i:6;margin-top:0"><span>💡</span><span>Так покоління визначає дослідницький центр Pew Research Center. ChatGPT запустили в листопаді 2022 року, і відтоді генеративний ШІ швидко ввійшов у щоденну роботу.</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide b4">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:12px;height:2.4em">GE</span> Кейс №1 · General Electric</span>
+ <h2 class="r" style="--i:1">1999: CEO вчиться в молодих наставників</h2>
+ <div class="cols">
+  <div>
+   <div class="row r pop" style="--i:2"><span class="big">1999</span></div>
+   <div class="row r pop" style="--i:3"><span class="big">500</span><p style="max-width:11em">топменеджерів мали знайти молодих наставників</p></div>
+   <p class="r" style="--i:4;margin-top:1.5vh">Джек Велч зобов'язав топменеджерів, включно із собою, знайти молодих наставників, щоб опанувати інтернет та електронну комерцію.</p>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/04-ge.jpg"><svg class="art" viewBox="0 0 400 260"><use href="#duo"/></svg></div>
+ </div>
+ <div class="fact r" style="--i:5"><span>💡</span><span>Велч очолював GE з 1981 до 2001 року. У 1999-му він також запустив ініціативу Destroy-Your-Business.com: команди мали вигадати, як стартап міг би «знищити» їхній бізнес.</span></div>
+ <p class="src">Джерело: Jack Welch, «Jack: Straight from the Gut» / «Winning»; ділова преса</p>
+</section>
+
+<!-- 5 -->
+<section class="slide b5">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:11px;height:2.4em">Estée Lauder</span> Кейс №2 · Estée Lauder Companies</span>
+ <h2 class="r" style="--i:1">Пари «Gen Z / міленіал — старший керівник»</h2>
+ <div class="cols">
+  <div class="grid" style="gap:1.2vh">
+   <div class="card r" style="--i:2"><h3>👥 Формат</h3><p>Молоді співробітники ставали наставниками для старших керівників компанії.</p></div>
+   <div class="card r" style="--i:3"><h3>📸 Теми</h3><p>Соцмережі, інфлюенсери, відеоконтент і звички молодих покупців.</p></div>
+   <div class="card r" style="--i:4"><h3>💄 Навіщо</h3><p>Зрозуміти, як молоді клієнти обирають б'юті-продукти, і швидше адаптувати маркетинг.</p></div>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/05-estee.jpg"><svg class="art" viewBox="0 0 400 260"><use href="#phone"/></svg></div>
+ </div>
+ <div class="fact r" style="--i:5"><span>💡</span><span>Компанію заснували 1946 року в Нью-Йорку Естер Лаудер та її чоловік Джозеф.</span></div>
+ <p class="src">Джерело: публічні матеріали Estée Lauder Companies, ділова преса</p>
+</section>
+
+<!-- 6 -->
+<section class="slide b6">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:11px;height:2.4em">BURBERRY</span> Кейс №3 · Burberry</span>
+ <h2 class="r" style="--i:1">Цифрова культура від молодших до старших</h2>
+ <div class="cols">
+  <div>
+   <div class="card r" style="--i:2"><p>Під керівництвом Анджели Арендтс молодші фахівці навчали старших менеджерів цифровій культурі: соцмережам, діджитал-комунікаціям і новим каналам продажу.</p><p style="margin-top:1vh"><b>Результат:</b> Burberry став одним із перших у люкс-сегменті, хто запустив онлайн-трансляції показів.</p></div>
+   <div class="row r" style="--i:3;margin-top:2vh"><span class="num">2009–10</span><p style="max-width:12em">перші онлайн- і 3D-трансляції показів</p></div>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/06-burberry.jpg"><span class="live">● LIVE</span><svg class="art" viewBox="0 0 400 260"><use href="#runway"/></svg></div>
+ </div>
+ <div class="fact r" style="--i:5"><span>💡</span><span>Бренд заснував Томас Берберрі 1856 року. Анджела Арендтс очолювала компанію у 2006–2014 роках, а потім перейшла в Apple.</span></div>
+ <p class="src">Джерело: публічні матеріали Burberry, інтерв'ю Анджели Арендтс</p>
+</section>
+
+<!-- 7 -->
+<section class="slide b7">
+ <span class="tag r" style="--i:0">Кейс №4 · PwC та AXA</span>
+ <h2 class="r" style="--i:1">Digital-фахівці поруч з партнерами й правлінням</h2>
+ <div class="cols">
+  <div class="grid" style="gap:1.4vh">
+   <div class="card r" style="--i:2"><span class="logo">PwC</span><h3 style="margin-top:1vh">PwC — консалтинговий гігант</h3><p>Молоді digital-фахівці працювали в парах із партнерами фірми й допомагали їм розуміти ШІ та аналітику даних.</p></div>
+   <div class="card r" style="--i:3"><span class="logo">AXA</span><h3 style="margin-top:1vh">AXA — страхова група</h3><p>Молоді фахівці наставляли членів правління щодо цифрових технологій і нових бізнес-моделей.</p></div>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/07-board.jpg"><svg class="art" viewBox="0 0 400 240"><use href="#board"/></svg></div>
+ </div>
+ <div class="row r pop" style="--i:5;margin-top:2vh"><span class="num">ШІ</span><span class="num" style="color:var(--mint)">дані</span><span class="num" style="color:var(--pink)">нові моделі</span></div>
+ <p class="src">Джерело: публічні матеріали PwC та AXA; PwC входить до «великої четвірки», AXA — французька страхова група</p>
+</section>
+
+<!-- 8 -->
+<section class="slide b8">
+ <span class="tag r" style="--i:0">Кейс №5 · Pershing (BNY Mellon) та IBM</span>
+ <h2 class="r" style="--i:1">Утримання талантів і краща інклюзивність</h2>
+ <div class="grid g2" style="align-items:stretch">
+  <div class="card r pop" style="--i:2;text-align:center">
+   <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff30"/><circle class="v" cx="60" cy="60" r="52"/></svg>
+   <div class="big" style="font-size:clamp(40px,6vw,90px)">96%</div>
+   <p style="margin-top:1vh"><b>Pershing</b> — компанія групи BNY Mellon: стільки молодих талантів утримала програма зворотного менторства.</p>
+  </div>
+  <div class="card r" style="--i:3"><span class="ico">🌍</span><span class="logo">IBM</span><h3 style="margin-top:1vh">Інклюзивність у командах</h3><p>У програмі зворотного менторства IBM молоді співробітники допомагали керівникам краще зрозуміти бар'єри, з якими стикаються колеги, і вдосконалити культуру інклюзії.</p>
+   <div class="fact" style="margin-top:2vh"><span>💡</span><span>IBM заснована 1911 року (під назвою CTR), нинішню назву має з 1924-го.</span></div></div>
+ </div>
+ <p class="src">Джерело: публічні матеріали Pershing / BNY Mellon та IBM</p>
+</section>
+
+<!-- 9 -->
+<section class="slide b9">
+ <span class="tag r" style="--i:0"><span class="logo" style="font-size:11px;height:2.4em">GUCCI</span> Кейс №6 · Gucci: Shadow Committee</span>
+ <h2 class="r" style="--i:1">Тіньовий комітет молодших: рада для топів</h2>
+ <div class="cols">
+  <div>
+   <div class="card r" style="--i:2"><p>У 2015 році CEO Gucci Марко Бідзаррі створив «тіньовий комітет»: групу співробітників молодше 30 років. Вони регулярно обговорювали з топменеджментом стратегію, тренди й цифрові канали.</p><p style="margin-top:1vh"><b>Ідея:</b> рішення на вершині мають перевірятися поглядом покоління, яке формує майбутній попит.</p></div>
+   <div class="fact r" style="--i:3"><span>💡</span><span>Це споріднений формат, а не класичні пари «наставник — керівник». Бренд заснував 1921 року у Флоренції Гуччо Гуччі, а Бідзаррі очолив компанію в січні 2015-го.</span></div>
+  </div>
+  <div class="pic r pop" style="--i:4" data-photo="img/09-gucci.jpg"><svg class="art" viewBox="0 0 400 240"><use href="#board"/></svg></div>
+ </div>
+ <p class="src">Джерело: Business of Fashion, Harvard Business Review, публічні матеріали Gucci / Kering</p>
+</section>
+
+<!-- 10 -->
+<section class="slide b10">
+ <span class="tag r" style="--i:0">Практика</span>
+ <h2 class="r" style="--i:1">Як запустити Reverse Mentoring: 4 кроки</h2>
+ <div class="tl">
+  <div class="st r" style="--i:2"><div class="dot">1</div><h3>Чітка бізнес-мета</h3><p>Наприклад, ШІ або соцмережі.</p></div>
+  <div class="st r" style="--i:3"><div class="dot">2</div><h3>Підбір пар</h3><p>Молодий фахівець + керівник з іншого підрозділу.</p></div>
+  <div class="st r" style="--i:4"><div class="dot">3</div><h3>Графік на 3–6 місяців</h3><p>Регулярні зустрічі з конкретними темами.</p></div>
+  <div class="st r" style="--i:5"><div class="dot">4</div><h3>Оцінка результату</h3><p>Що змінилося в рішеннях і навичках обох сторін.</p></div>
+ </div>
+ <div class="pic r pop" style="--i:6;margin:3vh auto 0;max-width:46vw"><svg class="art" viewBox="0 0 520 200" style="max-height:24vh"><use href="#team"/></svg></div>
+</section>
+
+<!-- 11 -->
+<section class="slide b11">
+ <span class="tag r" style="--i:0">Підсумки практики</span>
+ <h2 class="r" style="--i:1">Правила ефективних зустрічей і типові помилки</h2>
+ <div class="grid g2">
+  <div class="card good r" style="--i:2"><h3>✅ Що працює</h3><ul><li>Рівність у розмові</li><li>Конкретні задачі та теми</li><li>Особистий приклад керівництва</li><li>Регулярність і відкритий зворотний зв'язок</li></ul></div>
+  <div class="card bad r" style="--i:3"><h3>⛔ Чого уникати</h3><ul><li>Ієрархічний тиск</li><li>Розмови ні про що</li><li>Формальність «для звіту»</li><li>Оцінювання наставника керівником</li></ul></div>
+ </div>
+ <div class="pic r pop" style="--i:4;margin:2.5vh auto 0;max-width:30vw"><svg class="art" viewBox="0 0 400 260" style="max-height:22vh"><use href="#duo"/></svg></div>
+</section>
+
+<!-- 12 -->
+<section class="slide b12">
+ <div class="photo" data-photo="img/12-final.jpg"></div>
+ <div class="blob" style="width:35vw;height:35vw;background:var(--pink);right:-8vw;bottom:-10vw"></div>
+ <span class="tag r" style="--i:0">Головний інсайт</span>
+ <blockquote class="r" style="--i:1">«Зворотне менторство працює лише тоді, коли керівники першими сідають за стіл у ролі учнів»</blockquote>
+ <p class="sub r" style="--i:2">Висновок на основі досвіду GE, Estée Lauder, Burberry, PwC, AXA, Pershing, IBM та Gucci</p>
+ <div class="row r pop" style="--i:3;margin-top:3vh"><span class="big" style="font-size:clamp(40px,7vw,110px)">Q&amp;A</span><p>Дякую за увагу! Запитання?</p></div>
+</section>
+
+<div class="nav"><button id="prev" aria-label="Назад">←</button><span id="cnt">1 / 12</span><button id="next" aria-label="Далі">→</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+// Необов'язкові реальні фото: покладіть файл у img/ — він з'явиться поверх ілюстрації
+document.querySelectorAll('[data-photo]').forEach(el=>{const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${el.dataset.photo})`;el.classList.add('ok')};im.src=el.dataset.photo});
+function go(n){
+ cur=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,i)=>{if(i!==cur)s.classList.remove('on')});
+ S[cur].classList.remove('on');void S[cur].offsetWidth;S[cur].classList.add('on');
+ bar.style.width=((cur+1)/S.length*100)+'%';cnt.textContent=(cur+1)+' / '+S.length;history.replaceState(null,'','#'+(cur+1));
+}
+next.onclick=()=>go(cur+1);prev.onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+ if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+ if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='f')document.documentElement.requestFullscreen?.();
+});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(cur+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
